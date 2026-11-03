@@ -19,7 +19,7 @@ let verticalRangeY: number = 0.3;
 let boxPositionY: number = 4;
 let spherePositionY: number = 1.5;
 
-export default function createRunScene(runScene: SceneData) {
+export function createRunScene(runScene: SceneData) {
   runScene.scene.onAfterRenderObservable.add(() => {
     // rotate box
     const axis: Vector3 = new Vector3(0, 0, 1).normalize();

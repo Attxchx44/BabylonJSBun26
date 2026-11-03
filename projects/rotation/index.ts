@@ -1,7 +1,6 @@
 import { Engine } from "@babylonjs/core";
-import { createStartScene } from './createStartScene';
-import (createRunScene ) from "./createRunScene";
-// import { ShowInspector } from "@babylonjs/inspector";
+import createStartScene from './createStartScene';
+import { createRunScene } from "./createRunScene";
 import './main.css';
 
 const CanvasName = "renderCanvas";
@@ -26,4 +25,4 @@ createRunScene(startScene);
 eng.runRenderLoop(() => {
   startScene.scene.render();
 });    
-// ShowInspector(startScene);
+
