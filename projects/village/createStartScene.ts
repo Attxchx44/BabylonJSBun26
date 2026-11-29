@@ -60,7 +60,7 @@ function createGround(scene: Scene) {
   ground.material = groundMaterial;
   ground.position.y = 0.01;
   return ground;
-}
+} 
 
 function createSky(scene: Scene) {
   const skybox = MeshBuilder.CreateBox("skyBox", { size: 150 }, scene);
