@@ -1,38 +1,84 @@
+import type { SceneData } from "../interfaces";
+
 import {
+  Engine,
   Scene,
   ArcRotateCamera,
   Vector3,
-  HemisphericLight,
-  MeshBuilder,
-  Engine,
-  StandardMaterial,
-  Texture,
   Color3,
+  HemisphericLight,
+  DirectionalLight,
+  PointLight,
+  SpotLight,
+  MeshBuilder,
+  Mesh,
+  PBRMaterial,
+  RectAreaLight,
+  StandardMaterial,
+  ShadowGenerator,
+  TransformNode
 } from "@babylonjs/core";
 
-import { type SceneData } from "../interfaces";
-
-function createCylinder(scene: Scene) {
-  let cylinder = MeshBuilder.CreateCylinder(
-    "cylinder",
-    { height: 1, diameter: 0.7 },
-    scene,
-  );
-  cylinder.position.x = 1;
-  cylinder.position.y = 1;
-  cylinder.position.z = 1;
-
-  var texture = new StandardMaterial("reflective", scene);
-  texture.ambientTexture = new Texture("./assets/reflectivity.png", scene);
-  texture.diffuseColor = new Color3(1, 1, 1);
-  cylinder.material = texture;
-  return cylinder;
+function createBox(scene: Scene) {
+  let box = MeshBuilder.CreateBox("box", { size: 1 }, scene);
+  box.position.y = 0.7;
+  box.position.y = 0.501
+  return box;
 }
 
-function createLight(scene: Scene) {
-  const light = new HemisphericLight("light", new Vector3(0, 1, 0), scene);
-  light.intensity = 0.7;
+function createHemisphericLight(scene: Scene) {
+  const light: HemisphericLight = new HemisphericLight(
+    "light",
+    new Vector3(0, 1, 0),
+    scene,
+  );
+  light.intensity = 0.3;
+  light.diffuse = new Color3(1, 0, 0);
+  light.specular = new Color3(0, 1, 0);
+  light.groundColor = new Color3(0, 1, 0);
   return light;
+}
+
+function createDirectionalLight(scene: Scene) {
+  const light = new DirectionalLight("light", new Vector3(0.5, -0.5, 0.2), scene);
+  light.position = new Vector3(20, 40, 10);
+  light.intensity = 0.7;
+  light.diffuse = new Color3(0.6, 0, 0);
+  light.specular = new Color3(0, 0.7, 0.3);
+  return light;
+}
+
+function createPointLight(scene: Scene ){
+    const light = new PointLight("light", new Vector3(-2.5, 0.2, 0.5),scene);
+    light.intensity = 0.5;
+    light.diffuse = new Color3(0.5, 1, 1);
+    light.specular = new Color3(0.8, 1, 1);
+    return light;
+}
+
+function createSpotLight(scene: Scene ){
+    const light = new SpotLight("light", new Vector3(2, 1, -3), 
+        new Vector3(0, -2, 3), Math.PI / 3, 20, scene);
+    light.intensity = 1.0;
+    light.diffuse = new Color3(1, 0, 0);
+    light.specular = new Color3(0, 1, 0);
+    return light;
+}
+
+
+function createShadows(light: DirectionalLight, sphere: Mesh ,box: Mesh){
+    const shadower = new ShadowGenerator(1024, light);
+    const sm : any = shadower.getShadowMap();
+    sm.renderList.push(sphere, box);
+
+    shadower.setDarkness(0.2);
+    shadower.useBlurExponentialShadowMap = true;
+    shadower.blurScale = 4;
+    shadower.blurBoxOffset = 1;
+    shadower.useKernelBlur = true;
+    shadower.blurKernel = 64;
+    shadower.bias = 0;
+    return shadower;
 }
 
 function createSphere(scene: Scene) {
@@ -41,17 +87,25 @@ function createSphere(scene: Scene) {
     { diameter: 2, segments: 32 },
     scene,
   );
-  sphere.position.y = 1;
+  sphere.position.y = 1.5;
+
+  const sphereMat = new PBRMaterial("sphereMat", scene);
+  sphereMat.metallic = 0.0;
+  sphereMat.roughness = 0.2;
+  sphereMat.albedoColor = Color3.White();
+
+  sphere.material = sphereMat;
   return sphere;
 }
 
-function createGround(scene: Scene) {
-  let ground = MeshBuilder.CreateGround(
-    "ground",
-    { width: 6, height: 6 },
-    scene,
-  );
-  return ground;
+function createGround(scene: Scene){
+    let ground = MeshBuilder.CreateGround("ground", { width: 6, height: 6 }, scene);
+    const groundMaterial = new PBRMaterial("groundMaterial", scene);
+    groundMaterial.backFaceCulling = false;
+    groundMaterial.roughness = 0.8;
+    ground.material = groundMaterial;
+    ground.receiveShadows = true;
+    return ground;
 }
 
 function createArcRotateCamera(scene: Scene) {
@@ -72,12 +126,28 @@ function createArcRotateCamera(scene: Scene) {
 }
 
 export default function createStartScene(engine: Engine) {
-  let sceneData: SceneData = { scene: new Scene(engine) };
+  let scene = new Scene(engine);
+  let box = createBox(scene);
+  let lightBulb = createPointLight(scene);
+  let lightDirectional = createDirectionalLight(scene);
+  let lightSpot = createSpotLight(scene);
+  let lightHemispheric = createHemisphericLight(scene);
+  let sphere = createSphere(scene);
+  let ground = createGround(scene);
+  let camera = createArcRotateCamera(scene);
+  let shadowGenerator = createShadows(lightDirectional, sphere, box);
 
-  sceneData.cylinder = createCylinder(sceneData.scene);
-  sceneData.light = createLight(sceneData.scene);
-  sceneData.sphere = createSphere(sceneData.scene);
-  sceneData.ground = createGround(sceneData.scene);
-  sceneData.camera = createArcRotateCamera(sceneData.scene);
-  return sceneData;
+   let that: SceneData = {
+    scene,
+    box,
+    lightBulb,
+    lightDirectional,
+    lightSpot,
+    lightHemispheric,
+    sphere,
+    ground,
+    camera,
+    shadowGenerator,
+  };
+  return that;
 }

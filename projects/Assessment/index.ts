@@ -3,7 +3,8 @@ import createScene1  from "./scene1/createStartScene";
 import createScene2  from "./scene2/createStartScene";
 import createScene3  from "./scene3/createStartScene";
 import createScene4  from "./scene4/createStartScene";
-import createScene5  from "./scene4/createStartScene";
+import createScene5  from "./scene5/createStartScene";
+import createScene2Run from "./scene2/createRunScene";
 import createGui     from "./gui/createStartGui";
 import "./main.css";
 
@@ -35,6 +36,7 @@ scenes[1] = createScene2(eng);
 scenes[2] = createScene3(eng);
 scenes[3] = createScene4(eng);
 scenes[4] = createScene5(eng);
+createScene2Run(scenes[1]);
 setSceneIndex(0);
 })();
 

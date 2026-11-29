@@ -23,7 +23,7 @@ function createTube(scene: Scene) {
   );
 
   var texture = new StandardMaterial("reflective", scene);
-  texture.ambientTexture = new Texture("./assets/reflectivity.png", scene);
+  texture.ambientTexture = new Texture("./assets/roof.jpg", scene);
   texture.diffuseColor = new Color3(1, 1, 1);
   tube.material = texture;
   return tube;
