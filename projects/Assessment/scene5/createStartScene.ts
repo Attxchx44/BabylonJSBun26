@@ -13,20 +13,24 @@ import {
 
 import { type SceneData } from "../interfaces";
 
-function createTube(scene: Scene) {
-  const myPath = [new Vector3(1.85, 0.85, 0.85), new Vector3(1.35, 0.35, 0.35)];
+function createBox(scene: Scene) {
+  let box = MeshBuilder.CreateBox("box", { size: 1 }, scene);
+  box.position.y = 2;
+  box.position.y = 2;
 
-  const tube = MeshBuilder.CreateTube(
-    "tube",
-    { path: myPath, radius: 0.4, sideOrientation: Mesh.DOUBLESIDE },
-    scene,
-  );
+var texture = new StandardMaterial("reflective", scene);
+texture.ambientTexture = new Texture("./assets/roof.jpg", scene);
+  texture.diffuseColor = new Color3(200, 75, 25);
+  box.material = texture;
 
-  var texture = new StandardMaterial("reflective", scene);
-  texture.ambientTexture = new Texture("./assets/roof.jpg", scene);
-  texture.diffuseColor = new Color3(1, 1, 1);
-  tube.material = texture;
-  return tube;
+  return box;
+}
+
+function createBox2(scene: Scene) {
+  let box = MeshBuilder.CreateBox("box", { size: 1 }, scene);
+  box.position.y = 4;
+  box.position.y = 4;
+  return box;
 }
 
 function createLight(scene: Scene) {
@@ -35,20 +39,12 @@ function createLight(scene: Scene) {
   return light;
 }
 
-function createSphere(scene: Scene) {
-  let sphere = MeshBuilder.CreateSphere(
-    "sphere",
-    { diameter: 2, segments: 32 },
-    scene,
-  );
-  sphere.position.y = 1;
-  return sphere;
-}
+
 
 function createGround(scene: Scene) {
   let ground = MeshBuilder.CreateGround(
     "ground",
-    { width: 6, height: 6 },
+    { width: 10, height: 12 },
     scene,
   );
   return ground;
@@ -73,10 +69,14 @@ function createArcRotateCamera(scene: Scene) {
 
 export default function createStartScene(engine: Engine) {
   let sceneData: SceneData = { scene: new Scene(engine) };
+  let box = createBox(sceneData.scene);
+  let box2 = createBox2(sceneData.scene);
 
-  sceneData.tube = createTube(sceneData.scene);
+
+  
   sceneData.light = createLight(sceneData.scene);
-  sceneData.sphere = createSphere(sceneData.scene);
+
+
   sceneData.ground = createGround(sceneData.scene);
   sceneData.camera = createArcRotateCamera(sceneData.scene);
   return sceneData;

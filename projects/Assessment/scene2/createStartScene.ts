@@ -21,8 +21,8 @@ import {
 
 function createBox(scene: Scene) {
   let box = MeshBuilder.CreateBox("box", { size: 1 }, scene);
-  box.position.y = 0.7;
-  box.position.y = 0.501
+  box.position.y = 4;
+  box.position.y = 4;
   return box;
 }
 
@@ -84,7 +84,7 @@ function createShadows(light: DirectionalLight, sphere: Mesh ,box: Mesh){
 function createSphere(scene: Scene) {
   let sphere = MeshBuilder.CreateSphere(
     "sphere",
-    { diameter: 2, segments: 32 },
+    { diameter: 1, segments: 32 },
     scene,
   );
   sphere.position.y = 1.5;
