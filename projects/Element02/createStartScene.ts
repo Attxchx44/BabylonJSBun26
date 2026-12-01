@@ -48,7 +48,7 @@ function createTerrain(scene: Scene) {
 function createGround(scene: Scene) {
   const groundMaterial = new StandardMaterial("groundMaterial");
   groundMaterial.diffuseTexture = new Texture(
-    "./assets/environments/villagegreen.png"
+    "./assets/villagegreen.png",
   );
   groundMaterial.diffuseTexture.hasAlpha = true;
   groundMaterial.backFaceCulling = false;
@@ -204,7 +204,7 @@ function createHouses(scene: Scene, style: number) {
 function createTrees(scene: Scene) {
   const spriteManagerTrees = new SpriteManager(
     "treesManager",
-    "./assets/sprites/tree.png",
+    "./assets/tree.png",
     2000,
     { width: 512, height: 1024 },
     scene
