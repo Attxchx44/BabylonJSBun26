@@ -52,14 +52,6 @@ export function setupCollisions(sceneData: SceneData): void {
     sceneData.ground.body.getCollisionObservable().add(collideCB1);
   }
 
-  if (sceneData.box1) {
-    sceneData.box1.shape.filterMembershipMask = FILTER_GROUP_CUBE;
-    sceneData.box1.shape.filterCollideMask =
-      FILTER_GROUP_CUBE | FILTER_GROUP_GROUND;
-    sceneData.box1.body?.getEventMask();
-    sceneData.box1.body?.getCollisionObservable().add(collideCB);
-  }
-
   if (sceneData.box2) {
     sceneData.box2.shape.filterMembershipMask = FILTER_GROUP_CUBE;
     sceneData.box2.shape.filterCollideMask =

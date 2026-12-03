@@ -31,7 +31,7 @@ function createSceneButton(
   button.onPointerClickObservable.add(function () {
     console.log("click event");
     let toggle: string =
-      button.textBlock!.text == "clicked" ? "Click me!" : "GOLAZO";
+      button.textBlock!.text == "clicked" ? "Click me!" : "GOALLLL";
     button.textBlock!.text = toggle;
     console.log(toggle);
   });
@@ -81,7 +81,7 @@ export function gui(sceneData: SceneData): void {
   );
 
   //add text block
-  heading1 = createTextBlock("heading1", "Hola amigo", "1px", "1px");
+  heading1 = createTextBlock("heading1", "Score a goal!", "1px", "1px");
   text1 = createTextBlock("text1", "Debug", "1px", "1px");
   text2 = createTextBlock("text2", "Debug", "1px", "1px");
   text3 = createTextBlock("text3", "Debug", "1px", "1px");
