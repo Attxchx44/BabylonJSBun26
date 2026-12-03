@@ -24,6 +24,14 @@ function createBox(scene: Scene) {
   box.position.y = 0.3;
   box.position.y = 0.501
   return box;
+
+}
+function createBox2(scene: Scene) {
+  let box = MeshBuilder.CreateBox("box2", { size: 1 }, scene);
+  box.position.y = 10.501;
+  box.position.y = 10.501
+  box.position.x = 2.5;
+  return box;
 }
 
 function createHemisphericLight(scene: Scene) {
@@ -66,10 +74,10 @@ function createSpotLight(scene: Scene ){
 }
 
 
-function createShadows(light: DirectionalLight, sphere: Mesh ,box: Mesh){
+function createShadows(light: DirectionalLight, sphere: Mesh, sphere2: Mesh, sphere3: Mesh, box: Mesh, box2: Mesh, box3: Mesh){
     const shadower = new ShadowGenerator(1024, light);
     const sm : any = shadower.getShadowMap();
-    sm.renderList.push(sphere, box);
+    sm.renderList.push(sphere, sphere2, sphere3, box, box2, box3);
 
     shadower.setDarkness(0.2);
     shadower.useBlurExponentialShadowMap = true;
@@ -98,8 +106,26 @@ function createSphere(scene: Scene) {
   return sphere;
 }
 
+function createSphere2(scene: Scene) {
+  let sphere = MeshBuilder.CreateSphere(
+    "sphere2",
+    { diameter: 2, segments: 32 },
+    scene,
+  );
+  sphere.position.y = 1.5;
+  sphere.position.x = 2.5;
+
+  const sphereMat = new PBRMaterial("sphereMat", scene);
+  sphereMat.metallic = 0.0;
+  sphereMat.roughness = 0.2;
+  sphereMat.albedoColor = Color3.White();
+
+  sphere.material = sphereMat;
+  return sphere;
+}
+
 function createGround(scene: Scene){
-    let ground = MeshBuilder.CreateGround("ground", { width: 6, height: 6 }, scene);
+    let ground = MeshBuilder.CreateGround("ground", { width: 12, height: 6 }, scene);
     const groundMaterial = new PBRMaterial("groundMaterial", scene);
     groundMaterial.backFaceCulling = false;
     groundMaterial.roughness = 0.8;
@@ -128,23 +154,33 @@ function createArcRotateCamera(scene: Scene) {
 export default function createStartScene(engine: Engine) {
   let scene = new Scene(engine);
   let box = createBox(scene);
+  let box2 = createBox2(scene);
+  let box3 = box2.clone("box3");
+  box3.position.x = -2.5;
   let lightBulb = createPointLight(scene);
   let lightDirectional = createDirectionalLight(scene);
   let lightSpot = createSpotLight(scene);
   let lightHemispheric = createHemisphericLight(scene);
   let sphere = createSphere(scene);
+  let sphere2 = createSphere2(scene);
+  let sphere3 = sphere2.clone("sphere3");
+  sphere3.position.x = -2.5;
   let ground = createGround(scene);
   let camera = createArcRotateCamera(scene);
-  let shadowGenerator = createShadows(lightDirectional, sphere, box);
+  let shadowGenerator = createShadows(lightDirectional, sphere, sphere2, sphere3, box, box2, box3);
 
    let that: SceneData = {
     scene,
     box,
+    box2,
+    box3,
     lightBulb,
     lightDirectional,
     lightSpot,
     lightHemispheric,
     sphere,
+    sphere2,
+    sphere3,
     ground,
     camera,
     shadowGenerator,

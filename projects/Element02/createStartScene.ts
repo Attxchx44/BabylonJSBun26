@@ -54,7 +54,7 @@ function createGround(scene: Scene) {
   groundMaterial.backFaceCulling = false;
   const ground = MeshBuilder.CreateGround(
     "ground",
-    { width: 24, height: 24 },
+    { width: 60, height: 60 },
     scene
   );
   ground.material = groundMaterial;
@@ -186,6 +186,10 @@ function createHouses(scene: Scene, style: number) {
     places.push([1, Math.PI / 1.9, 4.75, -7]);
     places.push([2, -Math.PI / 3, 5.25, 2]);
     places.push([1, -Math.PI / 3, 6, 4]);
+    places.push([2, -Math.PI / 3, 7.5, 6]);
+    places.push([1, -Math.PI / 3, 9, 8]);
+    places.push([2, -Math.PI / 3, 10.5, 10]);
+    places.push([1, -Math.PI / 3, 12, 12]);
 
     for (let i = 0; i < places.length; i++) {
       if (places[i]![0] === 1) {
