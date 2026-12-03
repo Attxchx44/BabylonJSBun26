@@ -29,14 +29,23 @@ function createLight(scene: Scene) {
 }
 
 function createGround(scene: Scene) {
-  let ground = MeshBuilder.CreateGround(
+  const ground = MeshBuilder.CreateGround(
     "ground",
-    { width: 16, height: 16 },
+    { width: 32, height: 32 },
     scene
   );
-  
-    // Create a static box shape.
-  let groundAggregate = new PhysicsAggregate(ground, PhysicsShapeType.BOX, { mass: 0 }, scene);
+
+  const texture = new StandardMaterial("reflective", scene);
+  texture.diffuseColor = new Color3(0, 150 / 255, 42 / 255);
+  ground.material = texture;
+
+  // Create a static box shape.
+  const groundAggregate = new PhysicsAggregate(
+    ground,
+    PhysicsShapeType.BOX,
+    { mass: 0 },
+    scene
+  );
   return groundAggregate;
 }
 
@@ -90,6 +99,23 @@ function createBox2(scene: Scene) {
   box.material = texture;
   new PhysicsAggregate(box, PhysicsShapeType.BOX, {mass: 0.2, restitution:0.1, friction:0.4}, scene);
   return box;
+}
+
+function CreateSphere(scene: Scene) {
+  let sphere = MeshBuilder.CreateSphere("sphere", { diameter: 1 }, scene);
+  sphere.position.x = 0.5;
+  sphere.position.y = 5;
+  sphere.position.z = 1;
+
+  var texture = new StandardMaterial("reflective", scene);
+  texture.ambientTexture = new Texture(
+    "./assets/leopard_fur.jpg",
+    scene
+  );
+  texture.diffuseColor = new Color3(1, 1, 1);
+  sphere.material = texture;
+  new PhysicsAggregate(sphere, PhysicsShapeType.SPHERE, {mass: 0.2, restitution:0.1, friction:0.4}, scene);
+  return sphere;
 }
 
 function mergeAndAggregate(mesh: AbstractMesh[], scene: Scene) {
@@ -194,6 +220,7 @@ export default async function createStartScene(engine: Engine) {
     camera?: Camera;
     box1?:Mesh;
     box2?:Mesh;
+    Sphere?:Mesh;
   }
 
   let that: SceneData = { scene: new Scene(engine) };
@@ -210,6 +237,7 @@ export default async function createStartScene(engine: Engine) {
   that.camera = createArcRotateCamera(that.scene);
   that.box1 = createBox1(that.scene);
   that.box2 = createBox2(that.scene);
+  that.Sphere = CreateSphere(that.scene);
   const assetsManager = addAssets(that.scene);
   assetsManager.load();
   return that;

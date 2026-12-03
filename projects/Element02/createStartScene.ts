@@ -26,12 +26,12 @@ function createTerrain(scene: Scene) {
   //Create large ground for valley environment
   const largeGroundMat = new StandardMaterial("largeGroundMat");
   largeGroundMat.diffuseTexture = new Texture(
-    "./assets/environments/valleygrass.png"
+    "./assets/valleygrass.png"
   );
 
   const largeGround = MeshBuilder.CreateGroundFromHeightMap(
     "largeGround",
-    "./assets/environments/villageheightmap.png",
+    "./assets/villageheightmap.png",
     {
       width: 150,
       height: 150,
@@ -247,7 +247,7 @@ function createHemisphericLight(scene: Scene) {
 async function initializeAudio() {
   const audioEngine = await CreateAudioEngineAsync();
   await audioEngine.unlockAsync();
-  return CreateStreamingSoundAsync("birds", "assets/audio/AMBBird.wav", { loop: true }, audioEngine);
+  return CreateStreamingSoundAsync("birds", "assets/audio/AMBBird (3).wav", { loop: true }, audioEngine);
 }
 
 function createAudioButton(scene: Scene) {
