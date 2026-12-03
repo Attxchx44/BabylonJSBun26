@@ -31,7 +31,7 @@ function createSceneButton(
   button.onPointerClickObservable.add(function () {
     console.log("click event");
     let toggle: string =
-      button.textBlock!.text == "clicked" ? "Click me!" : "clicked";
+      button.textBlock!.text == "clicked" ? "Click me!" : "GOLAZO";
     button.textBlock!.text = toggle;
     console.log(toggle);
   });
@@ -75,13 +75,13 @@ export function gui(sceneData: SceneData): void {
     AdvancedDynamicTexture.CreateFullscreenUI("myUI", true, scene);
   let button1: Button = createSceneButton(
     "button1",
-    "Click Me!",
+    "Click me!",
     "0px",
     "0px",
   );
 
   //add text block
-  heading1 = createTextBlock("heading1", "Hello World", "1px", "1px");
+  heading1 = createTextBlock("heading1", "Hola amigo", "1px", "1px");
   text1 = createTextBlock("text1", "Debug", "1px", "1px");
   text2 = createTextBlock("text2", "Debug", "1px", "1px");
   text3 = createTextBlock("text3", "Debug", "1px", "1px");

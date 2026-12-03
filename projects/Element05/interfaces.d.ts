@@ -20,6 +20,9 @@ export interface SceneData {
       torus?:    Mesh;
       tube?:     Mesh; 
       camera?:   Camera;
+      plane?:     Mesh;
+      plane2?:     Mesh;
+      plane3?:     Mesh;
 }
 
 export interface GuiData {

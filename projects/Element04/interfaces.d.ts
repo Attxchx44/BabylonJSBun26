@@ -13,8 +13,8 @@ export interface SceneData {
       light?: HemisphericLight;
       ground?: PhysicsAggregate;
       camera?: Camera;
-      box1?:PhysicsAggregate;
-      box2?:PhysicsAggregate;
+      box1?: PhysicsAggregate;
+      box2?: PhysicsAggregate;
       farmer?: TransformNode;
       farmerIdleAnimation?: AnimationGroup;
       farmerWalkAnimation?: AnimationGroup;
