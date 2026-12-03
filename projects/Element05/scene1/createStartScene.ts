@@ -250,7 +250,7 @@ function createPlane(scene: Scene) {
 function createArcRotateCamera(scene: Scene) {
   let camAlpha = -Math.PI / 2,
     camBeta = Math.PI / 2.5,
-    camDist = 10,
+    camDist = 30,
     camTarget = new Vector3(0, 0, 0);
   let camera = new ArcRotateCamera(
     "camera1",

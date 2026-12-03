@@ -58,7 +58,9 @@ function createGround(scene: Scene) {
     scene
   );
   ground.material = groundMaterial;
-  ground.position.y = 0.01;
+  ground.position.y = 0.03;
+  ground.position.x = -4;
+  ground.position.z = -4.5;
   return ground;
 } 
 
@@ -190,6 +192,7 @@ function createHouses(scene: Scene, style: number) {
     places.push([1, -Math.PI / 3, 9, 8]);
     places.push([2, -Math.PI / 3, 10.5, 10]);
     places.push([1, -Math.PI / 3, 12, 12]);
+    places.push([2, -Math.PI / 5, 30, 15]);
 
     for (let i = 0; i < places.length; i++) {
       if (places[i]![0] === 1) {
