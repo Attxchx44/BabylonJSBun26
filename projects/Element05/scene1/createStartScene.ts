@@ -223,9 +223,28 @@ function createGround(scene: Scene) {
   let ground = MeshBuilder.CreateGround(
     "ground",
     { width: 25, height: 15 },
-    scene,
+      scene,
   );
+  var texture = new StandardMaterial("reflective", scene);
+  texture.diffuseColor = new Color3(90, 255 / 255, 155 / 255);
+  ground.material = texture;
   return ground;
+}
+
+function createPlane(scene: Scene) {
+  let plane = MeshBuilder.CreatePlane(
+    "plane",
+    { width: 30, height: 30 },
+    scene
+  );
+  plane.position.y = 0;
+  plane.position.x = 0;
+  plane.position.z = 4;
+  
+  var texture = new StandardMaterial("reflective", scene);
+  texture.diffuseColor = new Color3(90, 255 / 255, 155 / 255);
+  plane.material = texture;
+  return plane;
 }
 
 function createArcRotateCamera(scene: Scene) {
@@ -269,6 +288,7 @@ export default function createStartScene(engine: Engine) {
   sceneData.box = createBox20(sceneData.scene);
   sceneData.box = createBox21(sceneData.scene);
   sceneData.box = createBox22(sceneData.scene);
+  sceneData.plane = createPlane(sceneData.scene);
   sceneData.light = createLight(sceneData.scene);
   sceneData.ground = createGround(sceneData.scene);
   sceneData.camera = createArcRotateCamera(sceneData.scene);
