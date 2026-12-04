@@ -70,19 +70,18 @@ function createArcRotateCamera(scene: Scene) {
 
 export default function createStartScene(engine: Engine) {
   let sceneData: SceneData = { scene: new Scene(engine) };
-  const textureNames = ["stone", "coal", "diamond", "redstone", "stone"];
+  const textureNames = ["stone", "coal", "diamond", "redstone", "stone"] as const;
   const boxData = sceneData as SceneData & Record<string, unknown>;
   let boxNumber = 1;
 
   for (let row = 0; row < 5; row++) {
     for (let column = 0; column < 5; column++) {
-      const textureName = textureNames[column]!;
       boxData[`box${boxNumber}`] = createTexturedBox(
         sceneData.scene,
         `box${boxNumber}`,
         -1 + column,
         0.5 + row,
-        textureName,
+        textureNames[column]!,
       );
       boxNumber++;
     }
